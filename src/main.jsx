@@ -23,14 +23,30 @@ import AboutMe from "./aboutMe.jsx";
 const Home = () => (
   <main className="main">
     <div id="tutte-colonne">
-      <ProgettoHome urlImg="/home8.png" urlLink="/tutto-vero" />
-      <ProgettoHome urlImg="/home3.png" urlLink="/sean-scully" />
-      <ProgettoHome urlImg="/home7.png" urlLink="/olivello" />
-      <ProgettoHome urlImg="/home2.png" urlLink="/eyes-ears" />
-      <ProgettoHome urlImg="/home5.png" urlLink="/casa-shkodra" />
-      <ProgettoHome urlImg="/home6.png" urlLink="/cinema" />
-      <ProgettoHome urlImg="/home1.png" urlLink="/nirvana" />
-      <ProgettoHome urlImg="/home4.png" urlLink="/webdesign" />
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home8.png" urlLink="/tutto-vero" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home3.png" urlLink="/sean-scully" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home7.png" urlLink="/olivello" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home2.png" urlLink="/eyes-ears" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home5.png" urlLink="/casa-shkodra" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home6.png" urlLink="/cinema" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home4.png" urlLink="/webdesign" />
+      </div>
+      <div className="animazione-entrata">
+        <ProgettoHome urlImg="/home1.png" urlLink="/nirvana" />
+      </div>
     </div>
   </main>
 );
@@ -44,9 +60,11 @@ createRoot(document.getElementById("root")).render(
           path="/"
           element={
             <>
-              <Header />
-              <Home />
-              <Footer />
+              <div id="homeb" className="layout-home">
+                <Header />
+                <Home />
+                <Footer />
+              </div>
             </>
           }
         />
@@ -147,5 +165,5 @@ createRoot(document.getElementById("root")).render(
         />
       </Routes>
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );

@@ -29,6 +29,23 @@ body {
   width: 100%;
 }
 
+#homeb {
+  background-color: #201e1f !important;
+}
+
+#homeb a,
+#homeb span {
+  color: #fff !important;
+}
+
+#homeb.layout-home {
+  background-color: #201e1f !important;
+  height: 100vh; /* Forza l'altezza allo schermo */
+  display: flex;
+  flex-direction: column; /* Impila Header, Main, Footer */
+  overflow: hidden; /* Impedisce lo scroll della pagina */
+}
+
 #aboutMeB .main {
   flex: 1;
   display: flex;
@@ -88,14 +105,13 @@ img {
   margin: 0 auto;
   width: 100%;
   max-width: 1440px;
-  flex: 1;
+  flex: 1; /* Occupa tutto lo spazio centrale disponibile */
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  padding-left: 20px !important;
-  padding-right: 20px !important;
+  padding: 0 20px;
   box-sizing: border-box;
+  min-height: 0; /* Importante per evitare che i figli forzino l'espansione */
 }
 
 .progettiContenitore {
@@ -501,14 +517,111 @@ img {
 }
 
 #tutte-colonne {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 100px));
+  display: flex;
   justify-content: center;
-  gap: 25px;
+  align-items: center;
   margin: 0 auto;
   max-width: 1440px;
-  padding: 20px;
+  padding: 50px 20px;
   box-sizing: border-box;
+}
+
+/* --- Struttura del Contenitore --- */
+#tutte-colonne {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+/* --- Livello 1: Wrapper per Animazione Entrata --- */
+.animazione-entrata {
+  position: relative;
+  width: 100px;
+  flex-shrink: 0;
+  opacity: 0; /* Parte invisibile */
+}
+
+/* Sovrapposizione a mazzo */
+.animazione-entrata + .animazione-entrata {
+  margin-left: -50px;
+}
+
+@keyframes slideInDesktop {
+  from {
+    opacity: 0;
+    transform: translateX(200px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 1001px) {
+  .animazione-entrata {
+    animation: slideInDesktop 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  }
+
+  /* Delay incrementali */
+  .animazione-entrata:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .animazione-entrata:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  .animazione-entrata:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  .animazione-entrata:nth-child(4) {
+    animation-delay: 0.8s;
+  }
+  .animazione-entrata:nth-child(5) {
+    animation-delay: 1s;
+  }
+  .animazione-entrata:nth-child(6) {
+    animation-delay: 1.2s;
+  }
+  .animazione-entrata:nth-child(7) {
+    animation-delay: 1.4s;
+  }
+  .animazione-entrata:nth-child(8) {
+    animation-delay: 1.6s;
+  }
+
+  /* --- Livello 2: Hover fluido sull'elemento interno --- */
+  .animazione-entrata > * {
+    display: block;
+    transition: transform 0.3s ease-out; /* Ora funzionerà senza scatti */
+  }
+
+  .animazione-entrata:hover > * {
+    transform: translateY(-50px); /* L'elemento interno si alza */
+  }
+}
+
+/* --- Reset Responsive --- */
+@media (max-width: 1000px) {
+  #tutte-colonne {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 25px;
+  }
+
+  .animazione-entrata {
+    opacity: 1;
+    width: auto;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 500px) {
+  #tutte-colonne {
+    grid-template-columns: repeat(2, 100px);
+  }
 }
 
 .bordo-img-social iframe {
@@ -691,6 +804,57 @@ img {
   }
   .olivello-mobile {
     display: flex;
+  }
+}
+
+/* --- Sotto i 1000px --- */
+@media (max-width: 1000px) {
+  #tutte-colonne {
+    display: grid; /* Torna a grid */
+    grid-template-columns: repeat(4, 100px); /* Le tue colonne originali */
+    gap: 25px; /* Ripristiniamo lo spazio tra le immagini */
+    justify-content: center;
+    padding: 50px 20px;
+    height: auto; /* Permette lo scroll se necessario nel responsive */
+  }
+
+  /* Reset del margine negativo e della sovrapposizione */
+  #tutte-colonne > * + * {
+    margin-left: 0;
+  }
+
+  /* Reset della posizione per evitare che vadano una sopra l'altra */
+  #tutte-colonne > * {
+    width: auto;
+    z-index: auto !important;
+  }
+}
+
+/* --- Sotto i 768px --- */
+/* (Se necessario, il padding qui è già gestito dai tuoi stili generali) */
+
+/* --- Sotto i 500px --- */
+@media (max-width: 500px) {
+  #tutte-colonne {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      100px
+    ); /* Griglia a 2 colonne come avevi previsto */
+    gap: 20px;
+  }
+
+  /* Assicuriamoci che anche qui non ci sia sovrapposizione */
+  #tutte-colonne > * + * {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  #homeb.layout-home {
+    height: auto; /* Permette alla pagina di allungarsi se la griglia occupa più righe */
+    min-height: 100vh;
+    overflow-y: auto; /* Abilita lo scroll solo quando serve */
   }
 }
 
