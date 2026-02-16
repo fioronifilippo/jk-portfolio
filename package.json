@@ -12,6 +12,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.6.1",
     "gh": "^2.8.9",
     "pages": "^0.0.16",
     "react": "^19.1.1",
